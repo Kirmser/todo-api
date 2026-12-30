@@ -13,8 +13,16 @@ import java.util.*;
 public class TareaController {
     private final Map<Long, Tarea> tareas= new LinkedHashMap<>();
     @GetMapping
-    public List<Tarea> listar (){
-        return new ArrayList<>(tareas.values());
+    public List<Tarea> listar(
+            @RequestParam(required = false) Boolean hecha) {
+
+        if (hecha == null) {
+            return new ArrayList<>(tareas.values());
+        }
+
+        return tareas.values().stream()
+                .filter(t -> hecha.equals(t.hecha()))
+                .toList();
     }
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
